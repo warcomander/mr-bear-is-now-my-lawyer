@@ -28,6 +28,10 @@ def check_line(text):
     assert "9 minutes ago" in text
     assert "I counted every one" in text
     assert text.endswith("Mr. Bear is now my lawyer.")
+    # The gate reads UTF-8 bytes; prove the line encodes cleanly and
+    # stays one short text, not a padded paragraph in disguise.
+    assert len(text.encode("utf-8")) == len(text)
+    assert text.count(". ") == 3  # two sentence breaks + "Mr. Bear"
     return text
 
 
